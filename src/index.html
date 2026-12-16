@@ -1,4 +1,8 @@
-<!-- Incolla questo frammento nel pannello HTML di LiveCodes. -->
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>GC_PORTFOLIO</title><meta name="title" content="GC_PORTFOLIO"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body><!-- Incolla questo frammento nel pannello HTML di LiveCodes. -->
 <!--
   GUIDA DI LETTURA PER GLI STUDENTI
 
@@ -55,15 +59,7 @@
           prima che la risorsa arrivi. Le regole CSS possono cambiare la misura in pagina.
           Img è un elemento vuoto. La barra finale in /> è facoltativa nella sintassi HTML.
         -->
-        <img
-          id="brand-mark"
-          class="brand-logo"
-          src="https://portfolio.gcprof-academy.com/assets/gc-icon.png"
-          alt="GC"
-          aria-hidden="true"
-          width="38"
-          height="38"
-        />
+        <img id="brand-mark" class="brand-logo" src="https://portfolio.gcprof-academy.com/assets/gc-icon.png" alt="GC" aria-hidden="true" width="38" height="38">
         <!--
           Span è un contenitore testuale inline. Con brand-label lo script può aggiornare il nome
           del marchio agendo su questo testo e lasciando il logo nel suo elemento.
@@ -79,14 +75,7 @@
         Hidden è booleano. Conta la sua presenza nel tag. Per mostrare un elemento lo script
         rimuove l'attributo o imposta la proprietà DOM .hidden a false.
       -->
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle"
-        aria-expanded="false"
-        aria-controls="primary-navigation"
-        hidden
-      >
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" hidden="">
         <!--
           Lo span vuoto è il supporto grafico per l'icona hamburger prodotta dal CSS. Aria-hidden
           evita che la grafica decorativa venga esposta alle tecnologie assistive. La scritta Menu
@@ -101,11 +90,7 @@
         Ul rappresenta un elenco non ordinato. Site-navigation parte vuoto perché JavaScript
         aggiunge gli elementi li con i link delle sezioni abilitate.
       -->
-      <nav
-        class="primary-navigation"
-        id="primary-navigation"
-        aria-label="Navigazione principale"
-      >
+      <nav class="primary-navigation" id="primary-navigation" aria-label="Navigazione principale">
         <ul class="nav-list" id="site-navigation"></ul>
       </nav>
     </div>
@@ -115,7 +100,7 @@
     Il paragrafo è un avviso per l'anteprima della bozza. Hidden lo esclude all'avvio.
     Lo script lo mostra quando la vista contiene dati provenienti dalla bozza dell'editor.
   -->
-  <p class="preview-banner" id="preview-banner" hidden>
+  <p class="preview-banner" id="preview-banner" hidden="">
     Anteprima locale della bozza
   </p>
 
@@ -154,8 +139,7 @@
             due righe è solo formattazione del sorgente e viene letta come un normale tag di chiusura.
           -->
           <h1 id="hero-title">
-            <span id="hero-name">Giuseppe<br />Carnabuci</span
-            ><span aria-hidden="true">.</span>
+            <span id="hero-name">Giuseppe<br>Carnabuci</span><span aria-hidden="true">.</span>
           </h1>
           <!--
             Questo div raccoglie il testo introduttivo. Prose è una classe condivisa dai blocchi di
@@ -178,16 +162,9 @@
             assegnano lo stile condiviso e la variante visiva. I due id identificano separatamente
             le azioni per aggiornare il testo o la visibilità.
           -->
-          <div class="actions" id="hero-actions" hidden>
-            <a class="button button-primary" href="#percorso" id="hero-path"
-              >Scopri il mio percorso</a
-            >
-            <a
-              class="button button-secondary"
-              href="#progetti"
-              id="hero-projects"
-              >Esplora i progetti</a
-            >
+          <div class="actions" id="hero-actions" hidden="">
+            <a class="button button-primary" href="#percorso" id="hero-path">Scopri il mio percorso</a>
+            <a class="button button-secondary" href="#progetti" id="hero-projects">Esplora i progetti</a>
           </div>
         </div>
         <!--
@@ -199,14 +176,7 @@
           delle copertine dei progetti.
         -->
         <div class="portrait-frame" id="portrait-frame">
-          <img
-            class="portrait"
-            src="https://portfolio.gcprof-academy.com/assets/giuseppe-carnabuci.webp"
-            width="233"
-            height="362"
-            alt="Ritratto di Giuseppe Carnabuci"
-            fetchpriority="high"
-          />
+          <img class="portrait" src="https://portfolio.gcprof-academy.com/assets/giuseppe-carnabuci.webp" width="233" height="362" alt="Ritratto di Giuseppe Carnabuci" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -218,13 +188,7 @@
       nell'ordine di Tab. Hidden lascia allo script il compito di attivarla secondo i dati.
       Aria-labelledby collega la sezione al titolo h2 che la identifica.
     -->
-    <section
-      class="section container"
-      id="percorso"
-      tabindex="-1"
-      hidden
-      aria-labelledby="path-title"
-    >
+    <section class="section container" id="percorso" tabindex="-1" hidden="" aria-labelledby="path-title">
       <!--
         Il gruppo section-heading contiene il titolo e il testo introduttivo. H2 indica un
         titolo subito sotto il livello della presentazione. Il div path-body è un segnaposto
@@ -248,12 +212,7 @@
           <h3 id="cv-title"></h3>
           <div id="cv-status" class="prose"></div>
         </div>
-        <a
-          id="cv-open"
-          class="button button-secondary"
-          href="#cv"
-          hidden
-        ></a>
+        <a id="cv-open" class="button button-secondary" href="#cv" hidden=""></a>
       </div>
     </section>
 
@@ -263,13 +222,7 @@
       il focus quando viene raggiunta e prende il suo nome accessibile dal proprio h2.
       La classe projects consente di applicare uno stile specifico oltre a quello comune section.
     -->
-    <section
-      class="section projects"
-      id="progetti"
-      tabindex="-1"
-      hidden
-      aria-labelledby="projects-title"
-    >
+    <section class="section projects" id="progetti" tabindex="-1" hidden="" aria-labelledby="projects-title">
       <!--
         Il contenitore interno delimita la larghezza del contenuto. Il blocco projects-heading
         raggruppa titolo, introduzione e comandi di filtro, così il CSS può posizionarli
@@ -287,13 +240,7 @@
             fuori vista finché il programma decide di mostrare i filtri. La semantica ARIA descrive
             il gruppo alle tecnologie assistive, mentre JavaScript applica davvero il filtro.
           -->
-          <div
-            id="project-filters"
-            class="filters"
-            role="group"
-            aria-label="Filtra i progetti"
-            hidden
-          ></div>
+          <div id="project-filters" class="filters" role="group" aria-label="Filtra i progetti" hidden=""></div>
         </div>
         <!--
           Project-status è l'area in cui compare il numero di progetti visibili o un messaggio
@@ -313,18 +260,12 @@
       raggruppa una parte testuale e una galleria. Interests-body riceve il testo dalla
       configurazione. Interests-links ospita i collegamenti e compare quando sono disponibili.
     -->
-    <section
-      class="section container"
-      id="interessi"
-      tabindex="-1"
-      hidden
-      aria-labelledby="interests-title"
-    >
+    <section class="section container" id="interessi" tabindex="-1" hidden="" aria-labelledby="interests-title">
       <div class="interests-layout">
         <div class="interests-copy">
           <h2 id="interests-title">Chitarra e interessi</h2>
           <div class="prose" id="interests-body"></div>
-          <div class="actions" id="interests-links" hidden></div>
+          <div class="actions" id="interests-links" hidden=""></div>
         </div>
         <!--
           La galleria è una section interna con un titolo h3, subordinato all'h2 della sezione.
@@ -333,12 +274,7 @@
           traccia delle card. JavaScript crea gli elementi li e il CSS organizza lo scorrimento.
           La lista fa riferimento allo stesso titolo per identificarsi.
         -->
-        <section
-          class="interest-gallery"
-          id="interests-gallery"
-          aria-labelledby="gallery-title"
-          hidden
-        >
+        <section class="interest-gallery" id="interests-gallery" aria-labelledby="gallery-title" hidden="">
           <h3 id="gallery-title">Galleria fotografica</h3>
           <ul class="gallery-track" aria-labelledby="gallery-title"></ul>
           <!--
@@ -348,12 +284,8 @@
             numero. Il segno indica al programma il verso dello spostamento. L'attributo da solo
             memorizza il dato, mentre l'ascoltatore del clic esegue l'azione.
           -->
-          <div class="gallery-controls" hidden>
-            <button
-              type="button"
-              class="button button-secondary"
-              data-direction="-1"
-            >
+          <div class="gallery-controls" hidden="">
+            <button type="button" class="button button-secondary" data-direction="-1">
               Precedente
             </button>
             <!--
@@ -365,11 +297,7 @@
               Il secondo pulsante usa la stessa struttura del primo. Il valore 1 indica il verso
               opposto a -1 e la sua etichetta visibile chiarisce l'azione per chi consulta la pagina.
             -->
-            <button
-              type="button"
-              class="button button-secondary"
-              data-direction="1"
-            >
+            <button type="button" class="button button-secondary" data-direction="1">
               Successiva
             </button>
           </div>
@@ -384,19 +312,13 @@
       sezione. Contact-links è il contenitore inizialmente nascosto nel quale il programma
       inserisce i link e, quando previsti, le icone dei social.
     -->
-    <section
-      class="section contact"
-      id="contatti"
-      tabindex="-1"
-      hidden
-      aria-labelledby="contact-title"
-    >
+    <section class="section contact" id="contatti" tabindex="-1" hidden="" aria-labelledby="contact-title">
       <div class="container contact-layout">
         <div class="section-heading">
           <h2 id="contact-title">Contatti</h2>
           <div class="section-copy prose" id="contact-body"></div>
         </div>
-        <div class="actions" id="contact-links" hidden></div>
+        <div class="actions" id="contact-links" hidden=""></div>
       </div>
     </section>
     <!--
@@ -404,7 +326,7 @@
       indica che nasce invisibile. La frase è contenuto HTML e role="status" gli attribuisce
       una semantica di stato. Per farlo comparire occorre un punto del programma che lo mostri.
     -->
-    <p class="container load-error" id="load-error" role="status" hidden>
+    <p class="container load-error" id="load-error" role="status" hidden="">
       Impossibile caricare i contenuti. Ricarica la pagina per riprovare.
     </p>
     <!--
@@ -414,14 +336,10 @@
       aprire un'altra scheda o finestra. Rel="noopener" impedisce alla pagina aperta di ottenere
       un riferimento alla scheda di origine tramite window.opener.
     -->
-    <noscript
-      ><p class="container load-error">
+    <noscript><p class="container load-error">
         Attiva JavaScript per consultare il portfolio. Puoi visitare
-        <a href="https://gcprof-academy.com/" target="_blank" rel="noopener"
-          >GCProf Academy</a
-        >.
-      </p></noscript
-    >
+        <a href="https://gcprof-academy.com/" target="_blank" rel="noopener">GCProf Academy</a>.
+      </p></noscript>
   </main>
 
   <!--
@@ -465,7 +383,7 @@
         all'apertura del dialogo, così Chiudi è subito utilizzabile anche da tastiera.
       -->
       <form method="dialog">
-        <button type="submit" class="button button-secondary" autofocus>
+        <button type="submit" class="button button-secondary" autofocus="">
           Chiudi
         </button>
       </form>
@@ -480,11 +398,7 @@
     <div id="project-dialog-summary" class="prose"></div>
     <h3 id="project-dialog-heading"></h3>
     <div id="project-dialog-detail" class="prose"></div>
-    <ul
-      id="project-dialog-technologies"
-      class="tag-list"
-      aria-label="Tecnologie"
-    ></ul>
+    <ul id="project-dialog-technologies" class="tag-list" aria-label="Tecnologie"></ul>
     <div id="project-dialog-links" class="actions"></div>
   </dialog>
 
@@ -506,7 +420,7 @@
     -->
     <article class="project-card">
       <div class="project-cover">
-        <img class="cover-image" alt="" loading="lazy" />
+        <img class="cover-image" alt="" loading="lazy">
         <!--
           Cover-academy contiene l'immagine della copertina Academy. Il src è già presente.
           Width e height aiutano a riservare lo spazio. Alt="" evita di far leggere il logo come
@@ -514,13 +428,7 @@
           Anche qui loading="lazy" indica il caricamento differito.
         -->
         <div class="cover-academy">
-          <img
-            src="https://portfolio.gcprof-academy.com/assets/gcprof-academy.webp"
-            width="231"
-            height="240"
-            alt=""
-            loading="lazy"
-          />
+          <img src="https://portfolio.gcprof-academy.com/assets/gcprof-academy.webp" width="231" height="240" alt="" loading="lazy">
         </div>
         <!--
           Le altre copertine hanno elementi costruiti per il CSS. Br separa GC e LAB su due
@@ -529,7 +437,7 @@
           Sono gruppi decorativi, perciò aria-hidden li esclude dall'albero di accessibilità.
         -->
         <div class="cover-lab" aria-hidden="true">
-          <span>GC<br /><small>LAB</small></span>
+          <span>GC<br><small>LAB</small></span>
         </div>
         <div class="cover-python" aria-hidden="true">
           <span></span><span></span><span></span>
@@ -559,8 +467,8 @@
   Cv-main raccoglie il contenuto principale di questa vista. Tabindex="-1" rende
   possibile portare il focus sul main all'apertura per orientare chi usa la tastiera.
 -->
-<div id="cv-view" hidden>
-  <p class="preview-banner" id="cv-preview-banner" hidden>Anteprima locale del CV</p>
+<div id="cv-view" hidden="">
+  <p class="preview-banner" id="cv-preview-banner" hidden="">Anteprima locale del CV</p>
   <main class="cv-shell" id="cv-main" tabindex="-1">
     <!--
       Il gruppo cv-actions accosta un link di ritorno e il comando di stampa. Il link
@@ -572,7 +480,7 @@
     -->
     <div class="cv-actions actions">
       <a class="button button-secondary" id="cv-back" href="#percorso">Torna al portfolio</a>
-      <button class="button button-primary" id="cv-print" type="button" aria-describedby="cv-print-info" hidden>Esporta in PDF</button>
+      <button class="button button-primary" id="cv-print" type="button" aria-describedby="cv-print-info" hidden="">Esporta in PDF</button>
     </div>
     <!--
       Il p fornisce le istruzioni per la stampa. Cv-message è l'area di stato e può contenere
@@ -581,9 +489,9 @@
       Aria-label assegna all'articolo un nome accessibile fisso. Noscript è il messaggio
       di riserva della vista se gli script non vengono eseguiti.
     -->
-    <p id="cv-print-info" class="cv-print-info" hidden>Nella finestra di stampa scegli “Salva come PDF”. Per una copia pulita, disattiva intestazioni e piè di pagina.</p>
+    <p id="cv-print-info" class="cv-print-info" hidden="">Nella finestra di stampa scegli “Salva come PDF”. Per una copia pulita, disattiva intestazioni e piè di pagina.</p>
     <div id="cv-message" class="cv-message prose" role="status">Caricamento del curriculum…</div>
-    <article id="cv-document" class="cv-document prose" aria-label="Curriculum vitae" hidden></article>
+    <article id="cv-document" class="cv-document prose" aria-label="Curriculum vitae" hidden=""></article>
     <noscript><p>Attiva JavaScript per visualizzare ed esportare il curriculum.</p></noscript>
   </main>
 </div>
@@ -594,7 +502,7 @@
   lo lascia fuori vista finché la navigazione JavaScript attiva #editor. Lo skip link
   punta a editor-panel, l'area della scheda in cui vengono inseriti i campi di modifica.
 -->
-<div id="editor-view" hidden>
+<div id="editor-view" hidden="">
   <a class="skip-link" href="#editor-panel">Vai alla scheda</a>
   <!--
     L'header dell'editor contiene un h1 autonomo per la vista attiva. Le altre viste sono
@@ -614,7 +522,7 @@
         per aprire la scelta di un file, preview-site per mostrare il risultato della bozza e
         download-json per costruire un file di contenuti da scaricare.
       -->
-      <div class="actions" id="editor-actions" hidden>
+      <div class="actions" id="editor-actions" hidden="">
         <a class="button button-secondary" href="#inizio">Torna al portfolio</a>
         <button id="import-json" class="button button-secondary" type="button">Importa contenuti</button>
         <button id="preview-site" class="button button-secondary" type="button">Anteprima sito</button>
@@ -625,7 +533,7 @@
           scelta, mentre il programma deve comunque leggere il file e validarne il contenuto.
           L'input è nascosto perché il pulsante Importa contenuti ne avvia la selezione.
         -->
-        <input id="json-file" type="file" accept=".json,application/json" hidden>
+        <input id="json-file" type="file" accept=".json,application/json" hidden="">
       </div>
     </div>
   </header>
@@ -637,7 +545,7 @@
     Progetti, Contatti e Curriculum sono le etichette visibili delle stesse scelte.
   -->
   <div class="container editor-layout">
-    <nav id="editor-nav" class="editor-nav" aria-label="Schede dell’editor" hidden>
+    <nav id="editor-nav" class="editor-nav" aria-label="Schede dell’editor" hidden="">
       <button type="button" data-tab="profile">Profilo</button>
       <button type="button" data-tab="sections">Sezioni</button>
       <button type="button" data-tab="projects">Progetti</button>
@@ -653,7 +561,7 @@
     -->
     <main class="editor-main">
       <p id="editor-status" class="editor-status" role="status">Caricamento dei contenuti…</p>
-      <div id="editor-panel" tabindex="-1" hidden></div>
+      <div id="editor-panel" tabindex="-1" hidden=""></div>
       <!--
         Noscript contiene il messaggio di riserva dell'editor. I tag di chiusura finali
         terminano in ordine inverso main, editor-layout ed editor-view. Questo ordine fa
@@ -674,3 +582,4 @@
     </main>
   </div>
 </div>
+<script src="./script.js" type="module"></script></body></html>
