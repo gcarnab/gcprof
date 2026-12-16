@@ -3,38 +3,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
   "imports": {}
 }</script></head><body><!-- Incolla questo frammento nel pannello HTML di LiveCodes. -->
+<!--
+  GUIDA DI LETTURA PER GLI STUDENTI
+
+  Questo è un frammento HTML. In LiveCodes va nel pannello HTML perché la piattaforma
+  genera il documento esterno, con elementi come html, head e body. Gli altri pannelli
+  contengono le regole CSS e il codice JavaScript del progetto.
+
+  L'HTML descrive gli elementi e il loro significato. Il browser legge i tag e costruisce
+  il DOM, cioè un albero di oggetti. I nodi annidati diventano figli del nodo che li contiene.
+  Il CSS seleziona quei nodi e ne definisce l'aspetto. JavaScript legge e modifica il DOM per
+  inserire dati, rispondere ai clic o cambiare la vista mostrata.
+
+  Quando vedi class, cerca una regola CSS che inizia con un punto, ad esempio .container.
+  Più elementi possono condividere una classe e uno stesso elemento può averne diverse,
+  separate da spazi. Quando vedi id, cerca il suo valore preceduto da # nei link interni
+  oppure un riferimento come getElementById nel JavaScript. Ogni id identifica un solo
+  elemento nell'intero documento, comprese le viste inizialmente nascoste.
+
+  La pagina contiene tre viste sorelle. Il portfolio è visibile all'avvio. Il CV e l'editor
+  iniziano con l'attributo hidden. Il programma cambia vista mostrando un contenitore
+  e nascondendo gli altri. I commenti che stai leggendo appartengono al sorgente.
+  Il browser li può conservare come nodi commento, ma non li rende come testo della pagina.
+
+  VISTA 1 · PORTFOLIO
+  Il div esterno raccoglie la home in un unico contenitore. Div è un elemento generico.
+  Qui il suo id portfolio-view dà allo script il riferimento per mostrare o nascondere la vista.
+-->
 <div id="portfolio-view">
+  <!--
+    Il primo collegamento è uno skip link. href="#contenuto" indica il frammento della pagina
+    che ha quell'id. Chi usa la tastiera può saltare logo e navigazione per raggiungere il main.
+    Una regola CSS può tenere il collegamento fuori vista finché riceve il focus con Tab.
+  -->
   <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+  <!--
+    Header identifica l'intestazione del sito. La classe site-header permette al CSS di
+    intervenire sulla barra. Nel div figlio, container definisce l'involucro riutilizzabile
+    mentre header-inner identifica il gruppo di logo, pulsante e navigazione.
+  -->
   <header class="site-header">
     <div class="container header-inner">
+      <!--
+        Il marchio è racchiuso in <a>, così l'intero gruppo è un collegamento. Il frammento
+        #inizio porta all'inizio. In questa versione lo script assegna l'id inizio al body
+        generato da LiveCodes. aria-label fornisce un nome accessibile al collegamento.
+      -->
       <a class="brand" href="#inizio" aria-label="GC Portfolio, inizio">
+        <!--
+          Img incorpora un'immagine. Src è l'URL HTTPS del file PNG. Id brand-mark permette
+          al programma di individuare il logo e class brand-logo consente di dimensionarlo con CSS.
+          Il testo alt descrive l'immagine a livello di markup. Qui aria-hidden="true" la esclude
+          dall'albero di accessibilità perché il link ha già un'etichetta. Width e height indicano
+          le dimensioni in pixel CSS e forniscono il rapporto tra larghezza e altezza al browser
+          prima che la risorsa arrivi. Le regole CSS possono cambiare la misura in pagina.
+          Img è un elemento vuoto. La barra finale in /> è facoltativa nella sintassi HTML.
+        -->
         <img id="brand-mark" class="brand-logo" src="https://portfolio.gcprof-academy.com/assets/gc-icon.png" alt="GC" aria-hidden="true" width="38" height="38">
+        <!--
+          Span è un contenitore testuale inline. Con brand-label lo script può aggiornare il nome
+          del marchio agendo su questo testo e lasciando il logo nel suo elemento.
+        -->
         <span id="brand-label">GC Portfolio</span>
       </a>
+      <!--
+        Button crea un comando nativo utilizzabile anche da tastiera. Type="button" indica un
+        pulsante generico. L'azione di aprire il menu viene associata tramite JavaScript.
+        Il valore iniziale aria-expanded="false" descrive il menu come chiuso. Aria-controls
+        punta all'id della navigazione controllata, senza aprirla automaticamente. Lo script
+        coordina lo stato del menu con la visibilità e con il valore di aria-expanded.
+        Hidden è booleano. Conta la sua presenza nel tag. Per mostrare un elemento lo script
+        rimuove l'attributo o imposta la proprietà DOM .hidden a false.
+      -->
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" hidden="">
+        <!--
+          Lo span vuoto è il supporto grafico per l'icona hamburger prodotta dal CSS. Aria-hidden
+          evita che la grafica decorativa venga esposta alle tecnologie assistive. La scritta Menu
+          resta nel pulsante e funge da etichetta visibile.
+        -->
         <span class="menu-toggle-icon" aria-hidden="true"></span>
         Menu
       </button>
+      <!--
+        Nav identifica una regione di navigazione. Aria-label le assegna un nome riconoscibile.
+        L'id primary-navigation è il valore richiamato da aria-controls nel pulsante Menu.
+        Ul rappresenta un elenco non ordinato. Site-navigation parte vuoto perché JavaScript
+        aggiunge gli elementi li con i link delle sezioni abilitate.
+      -->
       <nav class="primary-navigation" id="primary-navigation" aria-label="Navigazione principale">
         <ul class="nav-list" id="site-navigation"></ul>
       </nav>
     </div>
   </header>
 
+  <!--
+    Il paragrafo è un avviso per l'anteprima della bozza. Hidden lo esclude all'avvio.
+    Lo script lo mostra quando la vista contiene dati provenienti dalla bozza dell'editor.
+  -->
   <p class="preview-banner" id="preview-banner" hidden="">
     Anteprima locale della bozza
   </p>
 
+  <!--
+    Main delimita il contenuto principale. L'id contenuto è la destinazione dello skip link.
+    Tabindex="-1" rende l'elemento raggiungibile come destinazione del focus senza aggiungerlo
+    all'ordine di Tab. Per esempio, JavaScript può invocare .focus() sul main quando serve.
+  -->
   <main id="contenuto" tabindex="-1">
+    <!--
+      Section raggruppa contenuti sullo stesso tema. Hero è il nome della classe che identifica
+      la presentazione iniziale. Aria-labelledby usa il testo del nodo con id hero-title come
+      nome accessibile della sezione. Il valore dell'attributo è l'id, scritto senza #.
+    -->
     <section class="hero" aria-labelledby="hero-title">
+      <!--
+        I due div interni separano l'impaginazione del blocco dalla colonna di testo. Hero-layout
+        offre al CSS un aggancio per disporre testo e ritratto, anche cambiando disposizione su
+        schermi stretti. Hero-copy raccoglie gli elementi che appartengono alla parte testuale.
+      -->
       <div class="container hero-layout">
         <div class="hero-copy">
+          <!--
+            P identifica un paragrafo. Qui contiene il ruolo dell'autore. Eyebrow è la classe usata
+            per la breve riga introduttiva sopra il titolo. Hero-role consente allo script di
+            sostituirne il testo con quello della configurazione.
+          -->
           <p class="eyebrow" id="hero-role">
             Docente di informatica · Ingegnere informatico
           </p>
+          <!--
+            H1 è il titolo di primo livello di questa vista. Hero-title identifica il titolo intero.
+            Hero-name delimita la parte che contiene il nome e che può essere aggiornata dallo script.
+            Br forza un'interruzione di riga nel testo iniziale. Il punto finale è in uno span
+            separato e decorativo, con aria-hidden="true". La chiusura del primo span divisa tra
+            due righe è solo formattazione del sorgente e viene letta come un normale tag di chiusura.
+          -->
           <h1 id="hero-title">
             <span id="hero-name">Giuseppe<br>Carnabuci</span><span aria-hidden="true">.</span>
           </h1>
+          <!--
+            Questo div raccoglie il testo introduttivo. Prose è una classe condivisa dai blocchi di
+            testo formattato e permette di stilizzare, per esempio, paragrafi ed elenchi interni.
+            Il p è il contenuto iniziale. Lo script può sostituirlo con l'introduzione in Markdown
+            resa in HTML. Le righe di testo del sorgente vanno a capo visivamente secondo la larghezza
+            disponibile. Per un'interruzione esplicita, il titolo sopra usa br.
+          -->
           <div class="hero-lede prose" id="hero-body">
             <p>
               Insegno informatica e progetto software. Nei miei corsi e nei
@@ -42,23 +155,58 @@
               costruire.
             </p>
           </div>
+          <!--
+            Actions raggruppa i due collegamenti verso Percorso e Progetti. Hidden li tiene insieme
+            nascosti finché lo script stabilisce quali azioni mostrare. Sono elementi a con href
+            perché consentono una navigazione. Le classi button, button-primary e button-secondary
+            assegnano lo stile condiviso e la variante visiva. I due id identificano separatamente
+            le azioni per aggiornare il testo o la visibilità.
+          -->
           <div class="actions" id="hero-actions" hidden="">
             <a class="button button-primary" href="#percorso" id="hero-path">Scopri il mio percorso</a>
             <a class="button button-secondary" href="#progetti" id="hero-projects">Esplora i progetti</a>
           </div>
         </div>
+        <!--
+          Il div portrait-frame fa da cornice. La forma della cornice e l'adattamento della foto
+          dipendono dal CSS. Src punta al ritratto WebP iniziale. Width e height forniscono un
+          rapporto iniziale da usare nell'impaginazione. Alt offre un equivalente testuale del
+          ritratto. Fetchpriority="high" segnala al browser che può dare priorità a questa
+          immagine in evidenza. È un'indicazione di priorità, distinta dal caricamento differito
+          delle copertine dei progetti.
+        -->
         <div class="portrait-frame" id="portrait-frame">
           <img class="portrait" src="https://portfolio.gcprof-academy.com/assets/giuseppe-carnabuci.webp" width="233" height="362" alt="Ritratto di Giuseppe Carnabuci" fetchpriority="high">
         </div>
       </div>
     </section>
 
+    <!--
+      PERCORSO E ACCESSO AL CV
+      Section combina due classi riutilizzabili. L'id percorso è la destinazione di href="#percorso".
+      Tabindex="-1" permette alla sezione di ricevere il focus senza occupare una tappa extra
+      nell'ordine di Tab. Hidden lascia allo script il compito di attivarla secondo i dati.
+      Aria-labelledby collega la sezione al titolo h2 che la identifica.
+    -->
     <section class="section container" id="percorso" tabindex="-1" hidden="" aria-labelledby="path-title">
+      <!--
+        Il gruppo section-heading contiene il titolo e il testo introduttivo. H2 indica un
+        titolo subito sotto il livello della presentazione. Il div path-body è un segnaposto
+        che lo script riempie con il testo formattato. Path-grid è il contenitore nel quale lo
+        script inserisce le schede del percorso. La classe della griglia è l'aggancio al CSS.
+      -->
       <div class="section-heading">
         <h2 id="path-title">Il mio percorso</h2>
         <div class="section-copy prose" id="path-body"></div>
       </div>
       <div class="path-grid" id="path-grid"></div>
+      <!--
+        Il div cv-row è il riquadro di invito alla consultazione del curriculum. Il div figlio
+        raggruppa h3, titolo di livello inferiore rispetto a Il mio percorso, e cv-status, area
+        del testo descrittivo o di disponibilità. Il link cv-open parte senza testo e nascosto.
+        Lo script lo etichetta e lo mostra quando il CV è disponibile. Il frammento #cv è
+        interpretato dalla navigazione JavaScript per attivare la vista cv-view.
+      -->
       <div class="cv-row" id="cv-row">
         <div>
           <h3 id="cv-title"></h3>
@@ -68,20 +216,50 @@
       </div>
     </section>
 
+    <!--
+      PROGETTI E FILTRI
+      La sezione progetti si raggiunge con #progetti. Come Percorso, parte nascosta, può ricevere
+      il focus quando viene raggiunta e prende il suo nome accessibile dal proprio h2.
+      La classe projects consente di applicare uno stile specifico oltre a quello comune section.
+    -->
     <section class="section projects" id="progetti" tabindex="-1" hidden="" aria-labelledby="projects-title">
+      <!--
+        Il contenitore interno delimita la larghezza del contenuto. Il blocco projects-heading
+        raggruppa titolo, introduzione e comandi di filtro, così il CSS può posizionarli
+        tenendo conto della larghezza dello schermo. Projects-body accoglie il testo dai dati.
+      -->
       <div class="container">
         <div class="section-heading projects-heading">
           <div>
             <h2 id="projects-title">Progetti</h2>
             <div class="section-copy prose" id="projects-body"></div>
           </div>
+          <!--
+            Il div project-filters ospita pulsanti creati dal programma. Role="group" espone quei
+            comandi come un gruppo e aria-label spiega che servono a filtrare. Hidden lo tiene
+            fuori vista finché il programma decide di mostrare i filtri. La semantica ARIA descrive
+            il gruppo alle tecnologie assistive, mentre JavaScript applica davvero il filtro.
+          -->
           <div id="project-filters" class="filters" role="group" aria-label="Filtra i progetti" hidden=""></div>
         </div>
+        <!--
+          Project-status è l'area in cui compare il numero di progetti visibili o un messaggio
+          sui risultati. Role="status" crea una regione di avvisi a priorità cortese, di norma
+          annunciati senza interrompere ciò che il lettore di schermo sta già dicendo.
+          Project-grid è il punto di inserimento delle card. I due contenitori hanno ruoli diversi
+          e vengono aggiornati quando cambia il filtro.
+        -->
         <p id="project-status" class="project-status" role="status"></p>
         <div id="project-grid" class="project-grid"></div>
       </div>
     </section>
 
+    <!--
+      INTERESSI E GALLERIA
+      La sezione esterna collega l'ancora #interessi al titolo interests-title. Il layout
+      raggruppa una parte testuale e una galleria. Interests-body riceve il testo dalla
+      configurazione. Interests-links ospita i collegamenti e compare quando sono disponibili.
+    -->
     <section class="section container" id="interessi" tabindex="-1" hidden="" aria-labelledby="interests-title">
       <div class="interests-layout">
         <div class="interests-copy">
@@ -89,14 +267,36 @@
           <div class="prose" id="interests-body"></div>
           <div class="actions" id="interests-links" hidden=""></div>
         </div>
+        <!--
+          La galleria è una section interna con un titolo h3, subordinato all'h2 della sezione.
+          Il nome accessibile della galleria deriva da gallery-title. Hidden la lascia chiusa
+          all'avvio. Lo script può mostrarla quando dispone di immagini da inserire. La ul è la
+          traccia delle card. JavaScript crea gli elementi li e il CSS organizza lo scorrimento.
+          La lista fa riferimento allo stesso titolo per identificarsi.
+        -->
         <section class="interest-gallery" id="interests-gallery" aria-labelledby="gallery-title" hidden="">
           <h3 id="gallery-title">Galleria fotografica</h3>
           <ul class="gallery-track" aria-labelledby="gallery-title"></ul>
+          <!--
+            Il gruppo gallery-controls contiene i comandi di scorrimento e parte nascosto.
+            Data-direction è un attributo dati definito dal progetto. Il DOM rende disponibile il valore
+            come button.dataset.direction. Il valore letto è una stringa e può essere convertito in
+            numero. Il segno indica al programma il verso dello spostamento. L'attributo da solo
+            memorizza il dato, mentre l'ascoltatore del clic esegue l'azione.
+          -->
           <div class="gallery-controls" hidden="">
             <button type="button" class="button button-secondary" data-direction="-1">
               Precedente
             </button>
+            <!--
+              La posizione nella galleria è scritta nel paragrafo gallery-position. Il suo ruolo status
+              consente di comunicare gli aggiornamenti senza spostare il focus dal pulsante usato.
+            -->
             <p class="gallery-position" role="status"></p>
+            <!--
+              Il secondo pulsante usa la stessa struttura del primo. Il valore 1 indica il verso
+              opposto a -1 e la sua etichetta visibile chiarisce l'azione per chi consulta la pagina.
+            -->
             <button type="button" class="button button-secondary" data-direction="1">
               Successiva
             </button>
@@ -105,6 +305,13 @@
       </div>
     </section>
 
+    <!--
+      CONTATTI E MESSAGGI DI RISERVA
+      Contatti usa l'ancora #contatti e prende il proprio nome dal titolo h2 contact-title.
+      Contact-layout raggruppa il testo e le azioni. Contact-body accoglie il testo della
+      sezione. Contact-links è il contenitore inizialmente nascosto nel quale il programma
+      inserisce i link e, quando previsti, le icone dei social.
+    -->
     <section class="section contact" id="contatti" tabindex="-1" hidden="" aria-labelledby="contact-title">
       <div class="container contact-layout">
         <div class="section-heading">
@@ -114,15 +321,33 @@
         <div class="actions" id="contact-links" hidden=""></div>
       </div>
     </section>
+    <!--
+      Il paragrafo load-error è un'area predisposta per un messaggio di errore. Hidden
+      indica che nasce invisibile. La frase è contenuto HTML e role="status" gli attribuisce
+      una semantica di stato. Per farlo comparire occorre un punto del programma che lo mostri.
+    -->
     <p class="container load-error" id="load-error" role="status" hidden="">
       Impossibile caricare i contenuti. Ricarica la pagina per riprovare.
     </p>
+    <!--
+      Noscript fornisce un testo di riserva quando il browser esegue la pagina con gli script
+      disattivati. Un errore in un programma JavaScript è un caso distinto e non attiva
+      noscript. Qui il collegamento esterno usa un URL completo. Target="_blank" chiede di
+      aprire un'altra scheda o finestra. Rel="noopener" impedisce alla pagina aperta di ottenere
+      un riferimento alla scheda di origine tramite window.opener.
+    -->
     <noscript><p class="container load-error">
         Attiva JavaScript per consultare il portfolio. Puoi visitare
         <a href="https://gcprof-academy.com/" target="_blank" rel="noopener">GCProf Academy</a>.
       </p></noscript>
   </main>
 
+  <!--
+    Footer identifica il piè di pagina. Footer-inner e footer-links strutturano i gruppi
+    per il CSS. Il paragrafo footer-text ha un contenuto iniziale aggiornabile. #editor è
+    il frammento con cui JavaScript apre l'editor. #inizio punta invece all'id assegnato
+    al body. Footer-link identifica il link con la scritta Torna all'inizio.
+  -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p id="footer-text">Giuseppe Carnabuci · GC Portfolio</p>
@@ -133,18 +358,43 @@
     </div>
   </footer>
 
+  <!--
+    FINESTRA DI DETTAGLIO DEI PROGETTI
+    Dialog è una finestra di dialogo HTML nativa. In assenza dell'attributo open parte
+    chiusa. Il codice del progetto inserisce i contenuti e la apre con il metodo showModal().
+    In modalità modale il resto della pagina non è interattivo finché la finestra è aperta.
+    Aria-labelledby associa la finestra al suo h2, il cui testo conterrà il nome del progetto.
+  -->
   <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+    <!--
+      Dialog-header raggruppa intestazione e comando di chiusura. I due elementi inizialmente
+      vuoti ricevono categoria e titolo del progetto selezionato. Gli id distinguono i due nodi
+      anche se il testo cambia ogni volta che si apre un'altra scheda.
+    -->
     <div class="dialog-header">
       <div>
         <p id="project-dialog-category" class="eyebrow"></p>
         <h2 id="project-dialog-title"></h2>
       </div>
+      <!--
+        Il form contiene il pulsante di chiusura. Method="dialog" è la modalità propria dei
+        form dentro <dialog>. L'invio tramite type="submit" chiude la finestra senza spedire
+        dati a un server. Autofocus indica che il pulsante deve ricevere il focus iniziale
+        all'apertura del dialogo, così Chiudi è subito utilizzabile anche da tastiera.
+      -->
       <form method="dialog">
         <button type="submit" class="button button-secondary" autofocus="">
           Chiudi
         </button>
       </form>
     </div>
+    <!--
+      I div separano sommario e dettaglio, mentre h3 introduce il testo di approfondimento.
+      Le tecnologie sono rappresentate da una ul alimentata con elementi li. Aria-label
+      assegna all'elenco il nome Tecnologie. Il div finale accoglie i collegamenti associati
+      al progetto. I diversi id permettono al programma di sostituire ogni parte al momento
+      dell'apertura, anche se il dialogo è sempre lo stesso elemento.
+    -->
     <div id="project-dialog-summary" class="prose"></div>
     <h3 id="project-dialog-heading"></h3>
     <div id="project-dialog-detail" class="prose"></div>
@@ -152,13 +402,40 @@
     <div id="project-dialog-links" class="actions"></div>
   </dialog>
 
+  <!--
+    MODELLO RIUTILIZZABILE DELLA CARD
+    Template conserva un sottoalbero che il browser non mostra direttamente. JavaScript può
+    leggere template.content, clonare la struttura con cloneNode(true), compilare la copia
+    con i dati del progetto e inserire la card in project-grid. Nel comando cloneNode, true copia anche
+    i discendenti. Le card ripetono quindi la struttura del modello e usano classi, che
+    possono ricorrere, per identificare gli elementi al loro interno.
+  -->
   <template id="project-card-template">
+    <!--
+      Article identifica una scheda con contenuto autonomo. Project-cover raccoglie le forme
+      di copertina previste. Cover-image è la posizione di un'eventuale immagine personalizzata.
+      Parte senza src, che può essere impostato dal programma. Un alt="" tratta l'immagine
+      iniziale come decorativa. Loading="lazy" consente al browser, una volta disponibile
+      l'URL, di rinviarne il caricamento finché l'immagine si avvicina alla zona visibile.
+    -->
     <article class="project-card">
       <div class="project-cover">
         <img class="cover-image" alt="" loading="lazy">
+        <!--
+          Cover-academy contiene l'immagine della copertina Academy. Il src è già presente.
+          Width e height aiutano a riservare lo spazio. Alt="" evita di far leggere il logo come
+          contenuto aggiuntivo, perché il titolo del progetto è riportato nel corpo della card.
+          Anche qui loading="lazy" indica il caricamento differito.
+        -->
         <div class="cover-academy">
           <img src="https://portfolio.gcprof-academy.com/assets/gcprof-academy.webp" width="231" height="240" alt="" loading="lazy">
         </div>
+        <!--
+          Le altre copertine hanno elementi costruiti per il CSS. Br separa GC e LAB su due
+          righe, mentre small assegna a LAB la semantica del testo accessorio e in genere
+          una resa più piccola. I tre span vuoti della copertina Python sono agganci grafici.
+          Sono gruppi decorativi, perciò aria-hidden li esclude dall'albero di accessibilità.
+        -->
         <div class="cover-lab" aria-hidden="true">
           <span>GC<br><small>LAB</small></span>
         </div>
@@ -166,6 +443,12 @@
           <span></span><span></span><span></span>
         </div>
       </div>
+      <!--
+        Il corpo della copia ha un p per la categoria, un h3 per il nome, un div per il sommario
+        formattato e una ul per i tag tecnologici. Il pulsante Leggi il progetto è un comando
+        applicativo. JavaScript associa al clic l'apertura del dialogo e può specificare nel suo
+        nome accessibile il progetto a cui si riferisce.
+      -->
       <div class="project-card-body">
         <p class="project-category"></p>
         <h3></h3>
@@ -177,13 +460,35 @@
   </template>
 </div>
 
+<!--
+  VISTA 2 · CURRICULUM
+  Il div cv-view parte nascosto e diventa attivo quando lo script interpreta #cv.
+  Il primo paragrafo distingue un CV di anteprima dal contenuto dato per pubblicato.
+  Cv-main raccoglie il contenuto principale di questa vista. Tabindex="-1" rende
+  possibile portare il focus sul main all'apertura per orientare chi usa la tastiera.
+-->
 <div id="cv-view" hidden="">
   <p class="preview-banner" id="cv-preview-banner" hidden="">Anteprima locale del CV</p>
   <main class="cv-shell" id="cv-main" tabindex="-1">
+    <!--
+      Il gruppo cv-actions accosta un link di ritorno e il comando di stampa. Il link
+      href="#percorso" torna alla sezione del portfolio attraverso la navigazione fra viste.
+      Il pulsante cv-print parte nascosto. Aria-describedby fa leggere come descrizione
+      aggiuntiva il testo con id cv-print-info, mentre il nome del pulsante resta Esporta in PDF.
+      La creazione del PDF passa attraverso la finestra di stampa del browser, aperta dal
+      codice JavaScript. Il CSS può impostare regole specifiche per quella stampa.
+    -->
     <div class="cv-actions actions">
       <a class="button button-secondary" id="cv-back" href="#percorso">Torna al portfolio</a>
       <button class="button button-primary" id="cv-print" type="button" aria-describedby="cv-print-info" hidden="">Esporta in PDF</button>
     </div>
+    <!--
+      Il p fornisce le istruzioni per la stampa. Cv-message è l'area di stato e può contenere
+      un messaggio di caricamento o indisponibilità. Cv-document è l'article in cui viene
+      inserito il CV dopo la conversione da Markdown a HTML. Parte vuoto e nascosto.
+      Aria-label assegna all'articolo un nome accessibile fisso. Noscript è il messaggio
+      di riserva della vista se gli script non vengono eseguiti.
+    -->
     <p id="cv-print-info" class="cv-print-info" hidden="">Nella finestra di stampa scegli “Salva come PDF”. Per una copia pulita, disattiva intestazioni e piè di pagina.</p>
     <div id="cv-message" class="cv-message prose" role="status">Caricamento del curriculum…</div>
     <article id="cv-document" class="cv-document prose" aria-label="Curriculum vitae" hidden=""></article>
@@ -191,23 +496,54 @@
   </main>
 </div>
 
+<!--
+  VISTA 3 · EDITOR
+  L'id editor-view identifica il contenitore dell'interfaccia di modifica. Hidden
+  lo lascia fuori vista finché la navigazione JavaScript attiva #editor. Lo skip link
+  punta a editor-panel, l'area della scheda in cui vengono inseriti i campi di modifica.
+-->
 <div id="editor-view" hidden="">
   <a class="skip-link" href="#editor-panel">Vai alla scheda</a>
+  <!--
+    L'header dell'editor contiene un h1 autonomo per la vista attiva. Le altre viste sono
+    normalmente nascoste quando questa è aperta. L'id editor-title consente di selezionare
+    il titolo e tabindex="-1" permette di trasferirvi il focus all'apertura. Il p
+    spiega le azioni disponibili all'utente.
+  -->
   <header class="editor-header">
     <div class="container">
       <div>
         <h1 id="editor-title" tabindex="-1">Editor del portfolio</h1>
         <p>Modifica la bozza, apri l’anteprima e scarica i contenuti da conservare.</p>
       </div>
+      <!--
+        Editor-actions raccoglie i controlli dopo l'inizializzazione della vista. Il link porta
+        al portfolio. Gli altri comandi sono pulsanti con id distinti. Lo script usa import-json
+        per aprire la scelta di un file, preview-site per mostrare il risultato della bozza e
+        download-json per costruire un file di contenuti da scaricare.
+      -->
       <div class="actions" id="editor-actions" hidden="">
         <a class="button button-secondary" href="#inizio">Torna al portfolio</a>
         <button id="import-json" class="button button-secondary" type="button">Importa contenuti</button>
         <button id="preview-site" class="button button-secondary" type="button">Anteprima sito</button>
         <button id="download-json" class="button button-primary" type="button">Scarica contenuti</button>
+        <!--
+          Input type="file" consente di scegliere un file locale. L'attributo accept suggerisce al
+          selettore file con estensione .json o tipo MIME application/json. È un filtro per la
+          scelta, mentre il programma deve comunque leggere il file e validarne il contenuto.
+          L'input è nascosto perché il pulsante Importa contenuti ne avvia la selezione.
+        -->
         <input id="json-file" type="file" accept=".json,application/json" hidden="">
       </div>
     </div>
   </header>
+  <!--
+    Il contenitore editor-layout accosta la navigazione e l'area di modifica. Nav attribuisce
+    un significato alla colonna dei controlli, con un nome dato da aria-label. Qui il menu
+    usa pulsanti perché ogni scelta modifica il pannello corrente. I valori data-tab
+    sono chiavi interne. JavaScript le legge con dataset.tab. I testi Profilo, Sezioni,
+    Progetti, Contatti e Curriculum sono le etichette visibili delle stesse scelte.
+  -->
   <div class="container editor-layout">
     <nav id="editor-nav" class="editor-nav" aria-label="Schede dell’editor" hidden="">
       <button type="button" data-tab="profile">Profilo</button>
@@ -216,9 +552,32 @@
       <button type="button" data-tab="contact">Contatti</button>
       <button type="button" data-tab="cv">Curriculum</button>
     </nav>
+    <!--
+      Il main dell'editor contiene lo stato e il pannello delle modifiche. Il p editor-status
+      mostra una frase iniziale ed è aggiornabile dallo script. Role="status" attribuisce
+      semantica agli aggiornamenti. Il div editor-panel parte vuoto e nascosto. Lo script lo
+      popola con i controlli della scheda scelta. L'id è anche la destinazione dello skip
+      link e tabindex="-1" rende il div raggiungibile con il focus.
+    -->
     <main class="editor-main">
       <p id="editor-status" class="editor-status" role="status">Caricamento dei contenuti…</p>
       <div id="editor-panel" tabindex="-1" hidden=""></div>
+      <!--
+        Noscript contiene il messaggio di riserva dell'editor. I tag di chiusura finali
+        terminano in ordine inverso main, editor-layout ed editor-view. Questo ordine fa
+        corrispondere la struttura del sorgente all'annidamento dell'albero DOM.
+
+        PROVE DI LETTURA DEL CODICE
+        1. Parti da href="#progetti" e trova id="progetti". Individua poi l'h2 che gli dà il nome
+           accessibile e il div che riceve le schede. Spiega la differenza tra id e class.
+        2. Segui il ciclo di una card. Parti da template, individua i campi vuoti, poi cerca
+           il pulsante che conduce al dialogo e spiega come il suo form lo chiude.
+        3. Prova il menu con Tab, Invio ed Esc nel progetto completo. Negli strumenti del browser
+           osserva come hidden e aria-expanded cambiano mentre apri e chiudi il menu.
+        4. Metti a confronto due scelte progettuali. Il ritratto ha fetchpriority="high" e una
+           copertina ha loading="lazy". Spiega che cosa suggeriscono al browser e perché le immagini
+           nella prima schermata possono avere esigenze diverse dalle immagini più in basso.
+      -->
       <noscript><p>Attiva JavaScript per usare l’editor.</p></noscript>
     </main>
   </div>
